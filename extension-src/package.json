@@ -1,0 +1,100 @@
+{
+  "name": "maf-local-dev-mode",
+  "displayName": "Maximo Developer Configuration Tools",
+  "description": "Local development and configuration tools for IBM Maximo Application Framework",
+  "version": "1.0.0",
+  "publisher": "ibm-mas",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other",
+    "Programming Languages",
+    "Linters"
+  ],
+  "keywords": [
+    "ibm",
+    "maximo",
+    "mas",
+    "maf",
+    "local-dev"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "maximo.configureServer",
+        "title": "Maximo: Configure Server Connection",
+        "category": "Maximo"
+      },
+      {
+        "command": "maximo.downloadApp",
+        "title": "Maximo: Download Application",
+        "category": "Maximo"
+      },
+      {
+        "command": "maximo.openPreview",
+        "title": "Maximo: Open Live Preview",
+        "category": "Maximo"
+      },
+      {
+        "command": "maximo.diffServer",
+        "title": "Maximo: Diff with Server Version",
+        "category": "Maximo"
+      },
+      {
+        "command": "maximo.publishDelta",
+        "title": "Maximo: Publish Application Delta",
+        "category": "Maximo"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "maximo-dev-tools",
+          "title": "Maximo Dev Mode",
+          "icon": "resources/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "maximo-dev-tools": [
+        {
+          "id": "maximoApplications",
+          "name": "Applications"
+        },
+        {
+          "id": "maximoServers",
+          "name": "Server Environments"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Maximo Developer Configuration",
+      "properties": {
+        "maximo.serverUrl": {
+          "type": "string",
+          "default": "",
+          "description": "Default Maximo Manage server URL"
+        },
+        "maximo.autoSync": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically synchronize application cache on reconnect"
+        }
+      }
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ibm-mas/maf-local-dev-mode.git"
+  },
+  "homepage": "https://ibm-mas.github.io/maf-local-dev-mode/",
+  "bugs": {
+    "url": "https://github.com/ibm-mas/maf-local-dev-mode/issues"
+  },
+  "license": "SEE LICENSE IN LICENSE.md"
+}

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Manual installation instructions for IBM Maximo Application Framework Local Configuration">
+    <title>Manual Installation - IBM Maximo Application Framework Local Configuration</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'carbon-bg': '#ffffff',
+              'carbon-layer': '#f4f4f4',
+              'carbon-layer-hover': '#e8e8e8',
+              'carbon-field': '#ffffff',
+              'carbon-border-subtle': '#e0e0e0',
+              'carbon-border-strong': '#8d8d8d',
+              'carbon-text-primary': '#161616',
+              'carbon-text-secondary': '#525252',
+              'carbon-text-placeholder': '#a8a8a8',
+              'carbon-link': '#0f62fe',
+              'carbon-link-hover': '#0043ce',
+              'carbon-blue-60': '#0f62fe',
+              'carbon-blue-70': '#0043ce',
+              'carbon-green-50': '#24a148',
+              'carbon-yellow-30': '#f1c21b',
+            },
+            fontFamily: {
+              sans: ['IBM Plex Sans', 'system-ui', 'sans-serif'],
+              mono: ['IBM Plex Mono', 'monospace'],
+            },
+          },
+        },
+      }
+    </script>
+    
+    <!-- IBM Plex Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+</head>
+<body class="bg-carbon-bg text-carbon-text-primary font-sans antialiased">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-carbon-blue-60 focus:text-white focus:rounded focus:ring-2 focus:ring-carbon-link">Skip to main content</a>
+
+    <header class="fixed top-0 left-0 right-0 z-40 bg-carbon-layer/95 backdrop-blur-sm border-b border-carbon-border-subtle transition-transform duration-300">
+      <div class="container mx-auto px-6">
+        <div class="flex items-center justify-between h-16">
+          <a href="index.html" class="flex items-center gap-3 text-xl font-semibold hover:text-carbon-link transition-colors">
+            <svg class="w-6 h-6" viewBox="0 0 32 32" fill="currentColor">
+              <path d="M16 2L6 8v8c0 7.5 5 11.5 10 14 5-2.5 10-6.5 10-14V8l-10-6zm0 2.5L24 9v7c0 6-4 9.5-8 11.5-4-2-8-5.5-8-11.5V9l8-4.5z"/>
+            </svg>
+            <span>IBM Maximo Application Framework Local Configuration</span>
+          </a>
+          
+          <nav class="hidden md:flex items-center gap-8" role="navigation" aria-label="Main navigation">
+            <a href="index.html" class="nav-link text-carbon-text-secondary hover:text-carbon-link transition-colors">Home</a>
+            <a href="install.html" class="nav-link text-carbon-text-secondary hover:text-carbon-link transition-colors">Install</a>
+            <a href="features.html" class="nav-link text-carbon-text-secondary hover:text-carbon-link transition-colors">Features</a>
+            <a href="manual.html" class="nav-link text-carbon-link hover:text-carbon-link-hover transition-colors font-medium" aria-current="page">Manual Install</a>
+            <a href="https://bob.ibm.com/" class="nav-link text-carbon-text-secondary hover:text-carbon-link transition-colors" target="_blank" rel="noopener noreferrer">IBM Bob</a>
+            <a href="https://github.com/ibm-mas/maf-local-dev-mode" class="nav-link text-carbon-text-secondary hover:text-carbon-link transition-colors" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </nav>
+          
+          <button class="menu-toggle md:hidden text-2xl text-carbon-text-secondary hover:text-carbon-link transition-colors" aria-label="Toggle menu" aria-expanded="false">☰</button>
+        </div>
+      </div>
+      
+      <!-- Mobile Navigation -->
+      <nav class="nav md:hidden fixed inset-y-0 right-0 w-64 bg-white border border-[#cccccc] transform translate-x-full transition-transform duration-300 ease-in-out" role="navigation" aria-label="Mobile navigation">
+        <div class="flex flex-col gap-1 p-6 pt-20">
+          <a href="index.html" class="nav-link px-4 py-3 rounded text-carbon-text-secondary hover:bg-carbon-layer-hover hover:text-carbon-link transition-colors">Home</a>
+          <a href="install.html" class="nav-link px-4 py-3 rounded text-carbon-text-secondary hover:bg-carbon-layer-hover hover:text-carbon-link transition-colors">Install</a>
+          <a href="features.html" class="nav-link px-4 py-3 rounded text-carbon-text-secondary hover:bg-carbon-layer-hover hover:text-carbon-link transition-colors">Features</a>
+          <a href="manual.html" class="nav-link px-4 py-3 rounded text-carbon-link bg-carbon-blue-60/10 font-medium">Manual Install</a>
+            <a href="https://bob.ibm.com/" class="nav-link text-carbon-text-secondary hover:text-carbon-link transition-colors" target="_blank" rel="noopener noreferrer">IBM Bob</a>
+          <a href="https://github.com/ibm-mas/maf-local-dev-mode" class="nav-link px-4 py-3 rounded text-carbon-text-secondary hover:bg-carbon-layer-hover hover:text-carbon-link transition-colors" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main-content" class="pt-16">
+        <section class="relative py-20 bg-gradient-to-br from-carbon-blue-60/10 via-carbon-bg to-carbon-bg">
+            <div class="container mx-auto px-6">
+                <div class="max-w-4xl mx-auto text-center">
+                    <h1 class="text-4xl md:text-5xl font-bold mb-4">Manual Installation</h1>
+                    <p class="text-xl text-carbon-text-secondary">Step-by-step guide for manual VSIX installation</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20">
+            <div class="container mx-auto px-6">
+                <div class="max-w-4xl mx-auto">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">When to Use Manual Installation</h2>
+                    <p class="text-carbon-text-secondary mb-8 text-lg">Manual installation is recommended when automated installation fails or when you need more control over the process.</p>
+
+                    <div class="bg-carbon-blue-60/10 border border-carbon-blue-60/30 rounded p-6">
+                        <div class="flex gap-4">
+                            <svg class="w-6 h-6 text-carbon-blue-60" viewBox="0 0 32 32" fill="currentColor">
+                              <path d="M17 2v6.59L22.71 14 17 19.41V26l11-11-11-13zm-2 0L4 13l11 13v-6.59L9.29 14 15 8.59V2z"/>
+                            </svg>
+                            <div>
+                                <strong class="text-carbon-text-primary block mb-2">Prefer automated installation?</strong>
+                                <p class="text-carbon-text-secondary">
+                                    If possible, use the <a href="install.html" class="text-carbon-link hover:text-carbon-link-hover transition-colors underline">automated installer</a> for a faster, easier setup.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 bg-carbon-layer/50">
+            <div class="container mx-auto px-6">
+                <div class="max-w-4xl mx-auto">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-12">Method 1: Install via UI (Bob IDE / VSCode)</h2>
+                    
+                    <div class="space-y-6">
+                        <div class="step-card flex gap-6 bg-carbon-field rounded p-8 border border-carbon-border-subtle">
+                            <div class="flex-shrink-0">
+                                <div class="w-12 h-12 rounded-full bg-carbon-blue-60 flex items-center justify-center text-xl font-bold text-white">1</div>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="text-2xl font-semibold mb-4">Download the VSIX File</h3>
+                                <p class="text-carbon-text-secondary mb-6">Visit GitHub releases and download the latest .vsix file:</p>
+                                <a href="https://github.com/ibm-mas/maf-local-dev-mode/releases/latest" class="inline-flex items-center justify-center px-6 py-3 bg-carbon-blue-60 hover:bg-carbon-blue-70 text-white font-semibold rounded transition-all duration-300 hover:scale-105" target="_blank" rel="noopener noreferrer">
+                                    Download Latest Release
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="step-card flex gap-6 bg-carbon-field rounded p-8 border border-carbon-border-subtle">
+                            <div class="flex-shrink-0">
+                                <div class="w-12 h-12 rounded-full bg-carbon-blue-60 flex items-center justify-center text-xl font-bold text-white">2</div>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="text-2xl font-semibold mb-4">Open Extensions Panel</h3>
+                                <p class="text-carbon-text-secondary">
+                                    Press <kbd class="px-3 py-2 bg-carbon-layer border border-carbon-border-subtle rounded text-sm font-mono">Ctrl+Shift+X</kbd>
+                                    (or <kbd class="px-3 py-2 bg-carbon-layer border border-carbon-border-subtle rounded text-sm font-mono">Cmd+Shift+X</kbd> on Mac)
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="step-card flex gap-6 bg-carbon-field rounded p-8 border border-carbon-border-subtle">
+                            <div class="flex-shrink-0">
+                                <div class="w-12 h-12 rounded-full bg-carbon-blue-60 flex items-center justify-center text-xl font-bold text-white">3</div>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="text-2xl font-semibold mb-4">Install from VSIX</h3>
+                                <p class="text-carbon-text-secondary">Click "..." menu → "Install from VSIX..." → Select downloaded file</p>
+                            </div>
+                        </div>
+
+                        <div class="step-card flex gap-6 bg-carbon-field rounded p-8 border border-carbon-border-subtle">
+                            <div class="flex-shrink-0">
+                                <div class="w-12 h-12 rounded-full bg-carbon-blue-60 flex items-center justify-center text-xl font-bold text-white">4</div>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="text-2xl font-semibold mb-4">Verify Installation</h3>
+                                <p class="text-carbon-text-secondary">Search for "Maximo Developer Configuration Tools" in Extensions panel</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20">
+            <div class="container mx-auto px-6">
+                <div class="max-w-4xl mx-auto">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-12">Method 2: Install via Command Line</h2>
+                    
+                    <div class="space-y-8">
+                        <div>
+                            <h3 class="text-2xl font-semibold mb-4">Bob IDE</h3>
+                            <div class="bg-carbon-layer rounded border border-carbon-border-subtle overflow-hidden">
+                                <div class="flex items-center justify-between px-6 py-4 bg-carbon-layer-hover border-b border-carbon-border-subtle">
+                                    <span class="text-sm font-mono text-carbon-text-secondary">Command Line Installation</span>
+                                    <button class="copy-button px-4 py-2 text-sm bg-carbon-layer hover:bg-carbon-layer-hover text-carbon-text-primary rounded transition-colors" aria-label="Copy install command">
+                                        <span class="copy-icon">📋</span>
+                                        <span class="copy-text">Copy</span>
+                                    </button>
+                                </div>
+                                <div class="code-block p-6 bg-carbon-layer">
+                                    <pre class="overflow-x-auto"><code class="font-mono text-sm text-carbon-green-50">bobide --install-extension path/to/maximo-developer-configuration-tools.vsix</code></pre>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 class="text-2xl font-semibold mb-4">VSCode</h3>
+                            <div class="bg-carbon-layer rounded border border-carbon-border-subtle overflow-hidden">
+                                <div class="flex items-center justify-between px-6 py-4 bg-carbon-layer-hover border-b border-carbon-border-subtle">
+                                    <span class="text-sm font-mono text-carbon-text-secondary">Command Line Installation</span>
+                                    <button class="copy-button px-4 py-2 text-sm bg-carbon-layer hover:bg-carbon-layer-hover text-carbon-text-primary rounded transition-colors" aria-label="Copy install command">
+                                        <span class="copy-icon">📋</span>
+                                        <span class="copy-text">Copy</span>
+                                    </button>
+                                </div>
+                                <div class="code-block p-6 bg-carbon-layer">
+                                    <pre class="overflow-x-auto"><code class="font-mono text-sm text-carbon-green-50">code --install-extension path/to/maximo-developer-configuration-tools.vsix</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-carbon-layer border-t border-carbon-border-subtle py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">IBM Maximo Application Framework Local Configuration</h3>
+                    <p class="text-carbon-text-secondary text-sm">Streamline your Maximo application development with local configuration management and live preview.</p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4 text-carbon-text-primary">Documentation</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="install.html" class="text-carbon-text-secondary hover:text-carbon-link transition-colors">Installation</a></li>
+                        <li><a href="features.html" class="text-carbon-text-secondary hover:text-carbon-link transition-colors">Features</a></li>
+                        <li><a href="manual.html" class="text-carbon-text-secondary hover:text-carbon-link transition-colors">Manual Install</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4 text-carbon-text-primary">Resources</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="https://github.com/ibm-mas/maf-local-dev-mode" class="text-carbon-text-secondary hover:text-carbon-link transition-colors" target="_blank" rel="noopener noreferrer">GitHub Repository</a></li>
+                        <li><a href="https://github.com/ibm-mas/maf-local-dev-mode/issues" class="text-carbon-text-secondary hover:text-carbon-link transition-colors" target="_blank" rel="noopener noreferrer">Report Issues</a></li>
+                        <li><a href="https://github.com/ibm-mas/maf-local-dev-mode/releases" class="text-carbon-text-secondary hover:text-carbon-link transition-colors" target="_blank" rel="noopener noreferrer">Releases</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4 text-carbon-text-primary">Community</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="https://github.com/ibm-mas/maf-local-dev-mode/discussions" class="text-carbon-text-secondary hover:text-carbon-link transition-colors" target="_blank" rel="noopener noreferrer">Discussions</a></li>
+                        <li><a href="https://github.com/ibm-mas/maf-local-dev-mode/blob/main/CONTRIBUTING.md" class="text-carbon-text-secondary hover:text-carbon-link transition-colors" target="_blank" rel="noopener noreferrer">Contributing</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-carbon-border-subtle pt-8">
+                <p class="text-center text-carbon-text-placeholder text-sm">© 2026 IBM.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

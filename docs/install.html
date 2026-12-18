@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Installation guide for IBM Maximo Application Framework Local Configuration VSCode extension">
+    <title>Installation - IBM Maximo Application Framework Local Configuration</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              // Carbon Design System Light Theme Colors
+              'carbon-bg': '#ffffff',
+              'carbon-bg-hover': '#e5e5e5',
+              'carbon-layer': '#f4f4f4',
+              'carbon-layer-hover': '#e8e8e8',
+              'carbon-layer-accent': '#e0e0e0',
+              'carbon-field': '#ffffff',
+              'carbon-border-subtle': '#e0e0e0',
+              'carbon-border-strong': '#8d8d8d',
+              'carbon-text-primary': '#161616',
+              'carbon-text-secondary': '#525252',
+              'carbon-text-placeholder': '#a8a8a8',
+              'carbon-text-on-color': '#ffffff',
+              'carbon-link': '#0f62fe',
+              'carbon-link-hover': '#0043ce',
+              'carbon-blue': {
+                60: '#0f62fe',
+                70: '#0043ce',
+                80: '#002d9c',
+              },
+              'carbon-green': {
+                50: '#24a148',
+                60: '#198038',
+              },
+              'carbon-yellow': {
+                30: '#f1c21b',
+              },
+            },
+            fontFamily: {
+              sans: ['IBM Plex Sans', 'system-ui', 'sans-serif'],
+              mono: ['IBM Plex Mono', 'monospace'],
+            },
+          },
+        },
+      }
+    </script>
+    
+    <!-- IBM Plex Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+      details summary {
+        cursor: pointer;
+        user-select: none;
+      }
+      details summary::-webkit-details-marker {
+        display: none;
+      }
+    </style>
+</head>
+<body class="bg-carbon-bg text-carbon-text-primary font-sans antialiased">
+    <!-- Skip to main content for accessibility -->
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-carbon-blue-60 focus:text-carbon-text-on-color focus:rounded-lg focus:ring-2 focus:ring-carbon-blue-60">Skip to main content</a>
+
+    <!-- Navigation -->
+    <header class="fixed top-0 left-0 right-0 z-40 bg-carbon-bg/95 backdrop-blur-sm border-b border-carbon-border-subtle transition-transform duration-300">
+      <div class="container mx-auto px-6">
+        <div class="flex items-center justify-between h-16">
+          <a href="index.html" class="flex items-center gap-3 text-xl font-semibold hover:text-carbon-link transition-colors">
+            <svg class="w-6 h-6" viewBox="0 0 32 32" fill="currentColor">
+              <path d="M16 2L6 8v8c0 7.5 5 11.5 10 14 5-2.5 10-6.5 10-14V8l-10-6zm0 2.5L24 9v7c0 6-4 9.5-8 11.5-4-2-8-5.5-8-11.5V9l8-4.5z"/>
+            </svg>
+            <span>IBM Maximo Application Framework Local Configuration</span>
+          </a>
+          
+          <nav class="hidden md:flex items-center gap-8" role="navigation" aria-label="Main navigation">
+            <a href="index.html" class="nav-link text-carbon-text-secondary hover:text-carbon-link transition-colors">Home</a>
+            <a href="install.html" class="nav-link text-carbon-link hover:text-carbon-link-hover transition-colors font-medium" aria-current="page">Install</a>
+            <a href="features.html" class="nav-link text-carbon-text-secondary hover:text-carbon-link transition-colors">Features</a>
+            <a href="manual.html" class="nav-link text-carbon-text-secondary hover:text-carbon-link transition-colors">Manual Install</a>
+            <a href="https://bob.ibm.com/" class="nav-link text-carbon-text-secondary hover:text-carbon-link transition-colors" target="_blank" rel="noopener noreferrer">IBM Bob</a>
+            <a href="https://github.com/ibm-mas/maf-local-dev-mode" class="nav-link text-carbon-text-secondary hover:text-carbon-link transition-colors" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </nav>
+          
+          <button class="menu-toggle md:hidden text-2xl text-carbon-text-secondary hover:text-carbon-link transition-colors" aria-label="Toggle menu" aria-expanded="false">☰</button>
+        </div>
+      </div>
+      
+      <!-- Mobile Navigation -->
+      <nav class="nav md:hidden fixed inset-y-0 right-0 w-64 bg-white border border-[#cccccc] transform translate-x-full transition-transform duration-300 ease-in-out" role="navigation" aria-label="Mobile navigation">
+        <div class="flex flex-col gap-1 p-6 pt-20">
+          <a href="index.html" class="nav-link px-4 py-3 rounded-lg text-carbon-text-secondary hover:bg-carbon-layer hover:text-carbon-link transition-colors">Home</a>
+          <a href="install.html" class="nav-link px-4 py-3 rounded-lg text-carbon-link bg-carbon-layer font-medium">Install</a>
+          <a href="features.html" class="nav-link px-4 py-3 rounded-lg text-carbon-text-secondary hover:bg-carbon-layer hover:text-carbon-link transition-colors">Features</a>
+          <a href="manual.html" class="nav-link px-4 py-3 rounded-lg text-carbon-text-secondary hover:bg-carbon-layer hover:text-carbon-link transition-colors">Manual Install</a>
+            <a href="https://bob.ibm.com/" class="nav-link text-carbon-text-secondary hover:text-carbon-link transition-colors" target="_blank" rel="noopener noreferrer">IBM Bob</a>
+          <a href="https://github.com/ibm-mas/maf-local-dev-mode" class="nav-link px-4 py-3 rounded-lg text-carbon-text-secondary hover:bg-carbon-layer hover:text-carbon-link transition-colors" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content" class="pt-16">
+        <!-- Page Header -->
+        <section class="relative py-20 bg-gradient-to-br from-carbon-blue-60/10 via-carbon-bg to-carbon-bg">
+            <div class="container mx-auto px-6">
+                <div class="max-w-4xl mx-auto text-center">
+                    <h1 class="text-4xl md:text-5xl font-bold mb-4">Installation Guide</h1>
+                    <p class="text-xl text-carbon-text-secondary">Get up and running in minutes with our automated installer</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Install -->
+        <section class="py-20">
+            <div class="container mx-auto px-6">
+                <div class="max-w-4xl mx-auto">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">Quick Install</h2>
+                    <p class="text-carbon-text-secondary mb-8 text-lg">
+                        The fastest way to install the Maximo Developer Configuration Tools extension.
+                        Choose your editor and run the one-line command to install automatically.
+                    </p>
+
+                    <!-- Bob IDE Installation -->
+                    <div class="bg-carbon-field rounded p-8 border border-carbon-border-subtle mb-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-lg font-semibold">For IBM Bob IDE</span>
+                            <span class="px-3 py-1 bg-carbon-blue-60/10 text-carbon-blue-60 text-sm font-semibold rounded-full border border-carbon-blue-60/30">Bob IDE</span>
+                        </div>
+                        <div class="bg-carbon-layer rounded border border-carbon-border-subtle overflow-hidden">
+                            <div class="flex items-center justify-between px-6 py-4 bg-carbon-layer-hover border-b border-carbon-border-subtle">
+                                <span class="text-sm font-mono text-carbon-text-secondary">Installation Command</span>
+                                <button class="copy-button px-4 py-2 text-sm bg-carbon-layer hover:bg-carbon-layer-hover text-carbon-text-primary rounded transition-colors" aria-label="Copy Bob IDE installation command">
+                                    <span class="copy-icon">📋</span>
+                                    <span class="copy-text">Copy</span>
+                                </button>
+                            </div>
+                            <div class="code-block p-6 bg-carbon-layer">
+                                <pre class="overflow-x-auto"><code class="font-mono text-sm text-carbon-green-50">curl -fsSL https://ibm-mas.github.io/maf-local-dev-mode/scripts/install.sh | bash -s bob</code></pre>
+                            </div>
+                        </div>
+                        <p class="text-sm text-carbon-text-secondary mt-4">
+                            Installs directly into IBM Bob IDE without prompts. Requires the <code class="px-2 py-1 bg-carbon-layer rounded text-carbon-green-50 font-mono text-xs">bobide</code> CLI to be available in your PATH.
+                        </p>
+                    </div>
+
+                    <!-- VSCode Installation -->
+                    <div class="bg-carbon-field rounded p-8 border border-carbon-border-subtle mb-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-lg font-semibold">For VSCode</span>
+                            <span class="px-3 py-1 bg-carbon-blue-60/10 text-carbon-blue-60 text-sm font-semibold rounded-full border border-carbon-blue-60/30">VSCode</span>
+                        </div>
+                        <div class="bg-carbon-layer rounded border border-carbon-border-subtle overflow-hidden">
+                            <div class="flex items-center justify-between px-6 py-4 bg-carbon-layer-hover border-b border-carbon-border-subtle">
+                                <span class="text-sm font-mono text-carbon-text-secondary">Installation Command</span>
+                                <button class="copy-button px-4 py-2 text-sm bg-carbon-layer hover:bg-carbon-layer-hover text-carbon-text-primary rounded transition-colors" aria-label="Copy VSCode installation command">
+                                    <span class="copy-icon">📋</span>
+                                    <span class="copy-text">Copy</span>
+                                </button>
+                            </div>
+                            <div class="code-block p-6 bg-carbon-layer">
+                                <pre class="overflow-x-auto"><code class="font-mono text-sm text-carbon-green-50">curl -fsSL https://ibm-mas.github.io/maf-local-dev-mode/scripts/install.sh | bash -s vscode</code></pre>
+                            </div>
+                        </div>
+                        <p class="text-sm text-carbon-text-secondary mt-4">
+                            Installs directly into VSCode without prompts. Requires the <code class="px-2 py-1 bg-carbon-layer rounded text-carbon-green-50 font-mono text-xs">code</code> CLI to be available in your PATH.
+                        </p>
+                    </div>
+
+                    <!-- Interactive Installation -->
+                    <div class="bg-carbon-field rounded p-8 border border-carbon-border-subtle mb-8">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-lg font-semibold">Interactive Mode</span>
+                            <span class="px-3 py-1 bg-carbon-green-50/10 text-carbon-green-50 text-sm font-semibold rounded-full border border-carbon-green-50/30">Auto-Detect</span>
+                        </div>
+                        <div class="bg-carbon-layer rounded border border-carbon-border-subtle overflow-hidden">
+                            <div class="flex items-center justify-between px-6 py-4 bg-carbon-layer-hover border-b border-carbon-border-subtle">
+                                <span class="text-sm font-mono text-carbon-text-secondary">Installation Command</span>
+                                <button class="copy-button px-4 py-2 text-sm bg-carbon-layer hover:bg-carbon-layer-hover text-carbon-text-primary rounded transition-colors" aria-label="Copy interactive installation command">
+                                    <span class="copy-icon">📋</span>
+                                    <span class="copy-text">Copy</span>
+                                </button>
+                            </div>
+                            <div class="code-block p-6 bg-carbon-layer">
+                                <pre class="overflow-x-auto"><code class="font-mono text-sm text-carbon-green-50">curl -fsSL https://ibm-mas.github.io/maf-local-dev-mode/scripts/install.sh | bash</code></pre>
+                            </div>
+                        </div>
+                        <p class="text-sm text-carbon-text-secondary mt-4">
+                            Automatically detects available editors and prompts you to choose if multiple are found.
+                        </p>
+                    </div>
+
+                    <div class="bg-carbon-blue-60/10 border border-carbon-blue-60/30 rounded p-6">
+                        <div class="flex gap-4">
+                            <div class="text-2xl">ℹ️</div>
+                            <div>
+                                <strong class="text-carbon-text-primary block mb-2">What these commands do:</strong>
+                                <ul class="space-y-2 text-carbon-text-secondary">
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-carbon-green-50 mt-1">•</span>
+                                        <span>Check for prerequisites (editor CLI, Node.js)</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-carbon-green-50 mt-1">•</span>
+                                        <span>Download the latest .vsix from GitHub releases</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-carbon-green-50 mt-1">•</span>
+                                        <span>Install the extension automatically into your chosen editor</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-carbon-green-50 mt-1">•</span>
+                                        <span>Provide verification steps and next actions</span>
+                                    </li>
+                                </ul>
+                                <div class="mt-4 pt-4 border-t border-carbon-blue-60/30">
+                                    <p class="text-sm text-carbon-text-secondary">
+                                        <strong class="text-carbon-text-primary">Note:</strong> The <code class="px-2 py-1 bg-carbon-layer rounded text-carbon-green-50 font-mono text-xs">bash -s bob</code> or <code class="px-2 py-1 bg-carbon-layer rounded text-carbon-green-50 font-mono text-xs">bash -s vscode</code> syntax passes the editor choice as a parameter to the installation script, enabling non-interactive installation.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Coding Assistant Method -->
+        <section class="py-20 bg-carbon-layer">
+            <div class="container mx-auto px-6">
+                <div class="max-w-4xl mx-auto">
+                    <div class="bg-carbon-blue-60/10 border-2 border-carbon-blue-60/30 rounded p-8">
+                        <div class="flex gap-4 items-start">
+                            <svg class="w-10 h-10 text-carbon-blue-60" viewBox="0 0 32 32" fill="currentColor">
+                              <path d="M30 19v-4a2 2 0 0 0-2-2h-2.1a5 5 0 0 0-.73-1.75l1.49-1.49a2 2 0 0 0 0-2.83l-2.83-2.83a2 2 0 0 0-2.83 0l-1.49 1.49A5 5 0 0 0 17 4.86V3a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v1.86a5 5 0 0 0-1.75.73L5.76 4.1a2 2 0 0 0-2.83 0L.1 6.93a2 2 0 0 0 0 2.83l1.49 1.49A5 5 0 0 0 .86 13H2a2 2 0 0 0 2 2v4a2 2 0 0 0-2 2h1.14a5 5 0 0 0 .73 1.75l-1.49 1.49a2 2 0 0 0 0 2.83l2.83 2.83a2 2 0 0 0 2.83 0l1.49-1.49a5 5 0 0 0 1.75.73V29a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-1.86a5 5 0 0 0 1.75-.73l1.49 1.49a2 2 0 0 0 2.83 0l2.83-2.83a2 2 0 0 0 0-2.83l-1.49-1.49a5 5 0 0 0 .73-1.75H28a2 2 0 0 0 2-2zm-14 4a7 7 0 1 1 7-7 7 7 0 0 1-7 7z"/>
+                              <circle cx="16" cy="16" r="3"/>
+                            </svg>
+                            <div class="flex-1">
+                                <h2 class="text-2xl font-bold mb-4 text-carbon-text-primary">Easiest Method: Use Your Coding Assistant!</h2>
+                                <p class="text-carbon-text-secondary mb-6 text-lg">
+                                    Having trouble with the <code class="px-2 py-1 bg-carbon-layer rounded text-carbon-green-50 font-mono text-sm">code</code> command not being in your PATH?
+                                    <strong class="text-carbon-text-primary">Simply paste the installation command into your coding assistant</strong>
+                                    (VSCode Copilot, GitHub Copilot Chat, Bob IDE, or similar AI assistants).
+                                </p>
+                                
+                                <div class="bg-carbon-layer rounded p-6 border border-carbon-border-subtle mb-6">
+                                    <h3 class="text-lg font-semibold mb-4 text-carbon-text-primary">Why This Works:</h3>
+                                    <ul class="space-y-3 text-carbon-text-secondary">
+                                        <li class="flex items-start gap-3">
+                                            <svg class="w-5 h-5 text-carbon-green-50 flex-shrink-0" viewBox="0 0 32 32" fill="currentColor">
+                                              <path d="M13 24l-9-9 1.414-1.414L13 21.171 26.586 7.586 28 9 13 24z"/>
+                                            </svg>
+                                            <span>Your coding assistant has access to the editor's internal commands</span>
+                                        </li>
+                                        <li class="flex items-start gap-3">
+                                            <svg class="w-5 h-5 text-carbon-green-50 flex-shrink-0" viewBox="0 0 32 32" fill="currentColor">
+                                              <path d="M13 24l-9-9 1.414-1.414L13 21.171 26.586 7.586 28 9 13 24z"/>
+                                            </svg>
+                                            <span>No need to manually install the <code class="px-2 py-1 bg-carbon-layer-hover rounded text-carbon-green-50 font-mono text-xs">code</code> command in PATH</span>
+                                        </li>
+                                        <li class="flex items-start gap-3">
+                                            <svg class="w-5 h-5 text-carbon-green-50 flex-shrink-0" viewBox="0 0 32 32" fill="currentColor">
+                                              <path d="M13 24l-9-9 1.414-1.414L13 21.171 26.586 7.586 28 9 13 24z"/>
+                                            </svg>
+                                            <span>Works even if you're new to command-line tools</span>
+                                        </li>
+                                        <li class="flex items-start gap-3">
+                                            <svg class="w-5 h-5 text-carbon-green-50 flex-shrink-0" viewBox="0 0 32 32" fill="currentColor">
+                                              <path d="M13 24l-9-9 1.414-1.414L13 21.171 26.586 7.586 28 9 13 24z"/>
+                                            </svg>
+                                            <span>The assistant can detect and use the editor's full application path</span>
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <div class="bg-carbon-layer rounded border border-carbon-border-subtle overflow-hidden">
+                                    <div class="flex items-center justify-between px-6 py-4 bg-carbon-layer-hover border-b border-carbon-border-subtle">
+                                        <span class="text-sm font-mono text-carbon-text-secondary">Copy and paste this into your coding assistant</span>
+                                        <button class="copy-button px-4 py-2 text-sm bg-carbon-layer hover:bg-carbon-layer-hover text-carbon-text-primary rounded transition-colors" aria-label="Copy command for coding assistant">
+                                            <span class="copy-icon">📋</span>
+                                            <span class="copy-text">Copy</span>
+                                        </button>
+                                    </div>
+                                    <div class="code-block p-6 bg-carbon-layer">
+                                        <pre class="overflow-x-auto"><code class="font-mono text-sm text-carbon-green-50">curl -fsSL https://ibm-mas.github.io/maf-local-dev-mode/scripts/install.sh | bash -s vscode</code></pre>
+                                    </div>
+                                </div>
+                                
+                                <p class="text-sm text-carbon-text-secondary mt-4">
+                                    <strong class="text-carbon-text-primary">For Bob IDE users:</strong> Replace <code class="px-2 py-1 bg-carbon-layer rounded text-carbon-green-50 font-mono text-xs">vscode</code> with <code class="px-2 py-1 bg-carbon-layer rounded text-carbon-green-50 font-mono text-xs">bobide</code> in the command above.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Prerequisites -->
+        <section class="py-20 bg-carbon-layer">
+            <div class="container mx-auto px-6">
+                <div class="max-w-5xl mx-auto">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">Prerequisites</h2>
+                    <p class="text-carbon-text-secondary mb-12 text-lg">
+                        Before installing, ensure you have the following requirements met:
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-carbon-field rounded p-8 border border-carbon-border-subtle">
+                            <svg class="w-16 h-16 mb-4 text-carbon-blue-60" viewBox="0 0 32 32" fill="currentColor">
+                                <path d="M28 4H4a2 2 0 0 0-2 2v20a2 2 0 0 0 2 2h24a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zM4 6h24v3H4zm0 5h11v15H4zm13 15V11h11v15z"/>
+                            </svg>
+                            <h3 class="text-xl font-semibold mb-2">Code Editor</h3>
+                            <p class="text-carbon-link font-semibold mb-4">IBM Bob IDE or VSCode</p>
+                            <p class="text-carbon-text-secondary mb-6">
+                                The extension works with IBM Bob IDE (<code class="px-2 py-1 bg-carbon-layer rounded text-carbon-green-50 font-mono text-xs">bobide</code> CLI) or VSCode (<code class="px-2 py-1 bg-carbon-layer rounded text-carbon-green-50 font-mono text-xs">code</code> CLI). At least one must be installed with its CLI available in your PATH.
+                            </p>
+                            <a href="https://bob.ibm.com/" class="inline-flex items-center justify-center px-4 py-2 border-2 border-carbon-blue-60 text-carbon-blue-60 hover:bg-carbon-layer font-semibold rounded transition-all duration-300 text-sm" target="_blank" rel="noopener noreferrer">
+                                Download IBM Bob
+                            </a>
+                        </div>
+
+                        <div class="bg-carbon-field rounded p-8 border border-carbon-border-subtle">
+                            <svg class="w-16 h-16 mb-4 text-carbon-blue-60" viewBox="0 0 32 32" fill="currentColor">
+                                <path d="M16 2L4 8.5v15L16 30l12-6.5v-15L16 2zm0 2.5l10 5.4v10.2l-10 5.4-10-5.4V9.9l10-5.4z"/>
+                                <path d="M16 10a6 6 0 1 0 6 6 6 6 0 0 0-6-6zm0 10a4 4 0 1 1 4-4 4 4 0 0 1-4 4z"/>
+                            </svg>
+                            <h3 class="text-xl font-semibold mb-2">Node.js</h3>
+                            <p class="text-carbon-link font-semibold mb-4">Version 20.0.0 or higher</p>
+                            <p class="text-carbon-text-secondary mb-6">
+                                Required for running the preview server and development tools.
+                            </p>
+                            <a href="https://nodejs.org/" class="inline-flex items-center justify-center px-4 py-2 border-2 border-carbon-blue-60 text-carbon-blue-60 hover:bg-carbon-layer font-semibold rounded transition-all duration-300 text-sm" target="_blank" rel="noopener noreferrer">
+                                Download Node.js
+                            </a>
+                        </div>
+
+                        <div class="bg-carbon-field rounded p-8 border border-carbon-border-subtle">
+                            <svg class="w-16 h-16 mb-4 text-carbon-blue-60" viewBox="0 0 32 32" fill="currentColor">
+                                <path d="M30.428 14.663L17.347 1.582a2.002 2.002 0 0 0-2.833 0L11.83 4.266l3.574 3.574a2.38 2.38 0 0 1 3.012 3.012l3.445 3.445a2.38 2.38 0 1 1-1.423 1.423l-3.211-3.211v8.45a2.38 2.38 0 1 1-1.904 0v-8.532a2.38 2.38 0 0 1-1.29-3.122L10.46 5.732 1.582 14.61a2.002 2.002 0 0 0 0 2.833l13.081 13.081a2.002 2.002 0 0 0 2.833 0l13.02-13.02a2.002 2.002 0 0 0-.088-2.841z"/>
+                            </svg>
+                            <h3 class="text-xl font-semibold mb-2">Git</h3>
+                            <p class="text-carbon-link font-semibold mb-4">Any recent version</p>
+                            <p class="text-carbon-text-secondary mb-6">
+                                Optional but recommended for version control and cloning repositories.
+                            </p>
+                            <a href="https://git-scm.com/downloads" class="inline-flex items-center justify-center px-4 py-2 border-2 border-carbon-blue-60 text-carbon-blue-60 hover:bg-carbon-layer font-semibold rounded transition-all duration-300 text-sm" target="_blank" rel="noopener noreferrer">
+                                Download Git
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step-by-Step Installation -->
+        <section class="py-20">
+            <div class="container mx-auto px-6">
+                <div class="max-w-4xl mx-auto">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">Step-by-Step Installation</h2>
+                    <p class="text-carbon-text-secondary mb-12 text-lg">
+                        Prefer to install manually? Follow these detailed steps.
+                    </p>
+
+                    <div class="space-y-6">
+                        <!-- Step 1 -->
+                        <div class="step-card flex gap-6 bg-carbon-field rounded p-8 border border-carbon-border-subtle">
+                            <div class="flex-shrink-0">
+                                <div class="w-12 h-12 rounded-full bg-carbon-blue-60 flex items-center justify-center text-xl font-bold text-carbon-text-on-color">1</div>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="text-2xl font-semibold mb-4">Download the Installation Script</h3>
+                                <p class="text-carbon-text-secondary mb-6">
+                                    Download the installer script to your local machine:
+                                </p>
+                                <div class="bg-carbon-layer rounded border border-carbon-border-subtle overflow-hidden">
+                                    <div class="flex items-center justify-between px-6 py-4 bg-carbon-layer-hover border-b border-carbon-border-subtle">
+                                        <span class="text-sm font-mono text-carbon-text-secondary">Download Script</span>
+                                        <button class="copy-button px-4 py-2 text-sm bg-carbon-layer hover:bg-carbon-layer-hover text-carbon-text-primary rounded transition-colors" aria-label="Copy download command">
+                                            <span class="copy-icon">📋</span>
+                                            <span class="copy-text">Copy</span>
+                                        </button>
+                                    </div>
+                                    <div class="code-block p-6 bg-carbon-layer">
+                                        <pre class="overflow-x-auto"><code class="font-mono text-sm text-carbon-green-50">curl -fsSL https://ibm-mas.github.io/maf-local-dev-mode/scripts/install.sh -o install.sh
+chmod +x install.sh</code></pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="step-card flex gap-6 bg-carbon-field rounded p-8 border border-carbon-border-subtle">
+                            <div class="flex-shrink-0">
+                                <div class="w-12 h-12 rounded-full bg-carbon-blue-60 flex items-center justify-center text-xl font-bold text-carbon-text-on-color">2</div>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="text-2xl font-semibold mb-4">Run the Installer</h3>
+                                <p class="text-carbon-text-secondary mb-6">
+                                    Execute the installation script. You can specify your editor or let it auto-detect:
+                                </p>
+                                <div class="space-y-3 mb-4">
+                                    <div class="bg-carbon-layer rounded border border-carbon-border-subtle overflow-hidden">
+                                        <div class="flex items-center justify-between px-6 py-4 bg-carbon-layer-hover border-b border-carbon-border-subtle">
+                                            <span class="text-sm font-mono text-carbon-text-secondary">For Bob IDE</span>
+                                            <button class="copy-button px-4 py-2 text-sm bg-carbon-layer hover:bg-carbon-layer-hover text-carbon-text-primary rounded transition-colors" aria-label="Copy Bob IDE command">
+                                                <span class="copy-icon">📋</span>
+                                                <span class="copy-text">Copy</span>
+                                            </button>
+                                        </div>
+                                        <div class="code-block p-6 bg-carbon-layer">
+                                            <pre class="overflow-x-auto"><code class="font-mono text-sm text-carbon-green-50">./install.sh bob</code></pre>
+                                        </div>
+                                    </div>
+                                    <div class="bg-carbon-layer rounded border border-carbon-border-subtle overflow-hidden">
+                                        <div class="flex items-center justify-between px-6 py-4 bg-carbon-layer-hover border-b border-carbon-border-subtle">
+                                            <span class="text-sm font-mono text-carbon-text-secondary">For VSCode</span>
+                                            <button class="copy-button px-4 py-2 text-sm bg-carbon-layer hover:bg-carbon-layer-hover text-carbon-text-primary rounded transition-colors" aria-label="Copy VSCode command">
+                                                <span class="copy-icon">📋</span>
+                                                <span class="copy-text">Copy</span>
+                                            </button>
+                                        </div>
+                                        <div class="code-block p-6 bg-carbon-layer">
+                                            <pre class="overflow-x-auto"><code class="font-mono text-sm text-carbon-green-50">./install.sh vscode</code></pre>
+                                        </div>
+                                    </div>
+                                    <div class="bg-carbon-layer rounded border border-carbon-border-subtle overflow-hidden">
+                                        <div class="flex items-center justify-between px-6 py-4 bg-carbon-layer-hover border-b border-carbon-border-subtle">
+                                            <span class="text-sm font-mono text-carbon-text-secondary">Interactive (auto-detect)</span>
+                                            <button class="copy-button px-4 py-2 text-sm bg-carbon-layer hover:bg-carbon-layer-hover text-carbon-text-primary rounded transition-colors" aria-label="Copy interactive command">
+                                                <span class="copy-icon">📋</span>
+                                                <span class="copy-text">Copy</span>
+                                            </button>
+                                        </div>
+                                        <div class="code-block p-6 bg-carbon-layer">
+                                            <pre class="overflow-x-auto"><code class="font-mono text-sm text-carbon-green-50">./install.sh</code></pre>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="text-sm text-carbon-text-secondary">
+                                    The script will check prerequisites, download the latest release, and install the extension into your chosen editor.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="step-card flex gap-6 bg-carbon-field rounded p-8 border border-carbon-border-subtle">
+                            <div class="flex-shrink-0">
+                                <div class="w-12 h-12 rounded-full bg-carbon-blue-60 flex items-center justify-center text-xl font-bold text-carbon-text-on-color">3</div>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="text-2xl font-semibold mb-4">Verify Installation</h3>
+                                <p class="text-carbon-text-secondary mb-6">
+                                    Restart VSCode and verify the extension is installed:
+                                </p>
+                                <ol class="space-y-3 text-carbon-text-secondary">
+                                    <li class="flex items-start gap-3">
+                                        <span class="flex-shrink-0 w-6 h-6 rounded-full bg-carbon-layer flex items-center justify-center text-sm">1</span>
+                                        <span>Open VSCode</span>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <span class="flex-shrink-0 w-6 h-6 rounded-full bg-carbon-layer flex items-center justify-center text-sm">2</span>
+                                        <span>Press <kbd class="px-2 py-1 bg-carbon-layer border border-carbon-border-subtle rounded text-sm font-mono">Ctrl+Shift+X</kbd> (or <kbd class="px-2 py-1 bg-carbon-layer border border-carbon-border-subtle rounded text-sm font-mono">Cmd+Shift+X</kbd> on Mac)</span>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <span class="flex-shrink-0 w-6 h-6 rounded-full bg-carbon-layer flex items-center justify-center text-sm">3</span>
+                                        <span>Search for "Maximo Developer Configuration Tools"</span>
+                                    </li>
+                                    <li class="flex items-start gap-3">
+                                        <span class="flex-shrink-0 w-6 h-6 rounded-full bg-carbon-layer flex items-center justify-center text-sm">4</span>
+                                        <span>Verify it shows as installed</span>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+
+                        <!-- Step 4 -->
+                        <div class="step-card flex gap-6 bg-carbon-field rounded p-8 border border-carbon-border-subtle">
+                            <div class="flex-shrink-0">
+                                <div class="w-12 h-12 rounded-full bg-carbon-blue-60 flex items-center justify-center text-xl font-bold text-carbon-text-on-color">4</div>
+                            </div>
+                            <div class="flex-1">
+                                <h3 class="text-2xl font-semibold mb-4">Configure Authentication</h3>
+                                <p class="text-carbon-text-secondary mb-6">
+                                    Set up authentication for your Maximo environment:
+                                </p>
+                                <div class="space-y-4">
+                                    <div class="flex items-start gap-3 p-4 bg-carbon-layer rounded border border-carbon-border-subtle">
+                                        <svg class="w-5 h-5 text-carbon-green-50" viewBox="0 0 32 32" fill="currentColor">
+                                          <path d="M13 24l-9-9 1.414-1.414L13 21.171 26.586 7.586 28 9 13 24z"/>
+                                        </svg>
+                                        <div>
+                                            <strong class="text-carbon-text-primary">Local Manage:</strong>
+                                            <span class="text-carbon-text-secondary"> No additional setup required</span>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start gap-3 p-4 bg-carbon-layer rounded border border-carbon-border-subtle">
+                                        <span class="text-carbon-blue-60 text-xl">→</span>
+                                        <div>
+                                            <strong class="text-carbon-text-primary">Remote MAS:</strong>
+                                            <span class="text-carbon-text-secondary"> Follow OIDC setup in the plugin</span>
+                                            
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Alternative Methods -->
+        <section class="py-20 bg-carbon-layer">
+            <div class="container mx-auto px-6">
+                <div class="max-w-5xl mx-auto">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-12">Alternative Installation Methods</h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- VSCode Marketplace -->
+                        <div class="bg-carbon-field rounded p-8 border border-carbon-border-subtle">
+                            <svg class="w-16 h-16 mb-4 text-carbon-blue-60" viewBox="0 0 32 32" fill="currentColor">
+                                <path d="M8 4v4H4V4h4m2-2H2v8h8V2zM20 4v4h-4V4h4m2-2h-8v8h8V2zM8 16v4H4v-4h4m2-2H2v8h8v-8zM20 16v4h-4v-4h4m2-2h-8v8h8v-8zM8 28v4H4v-4h4m2-2H2v8h8v-8zM20 28v4h-4v-4h4m2-2h-8v8h8v-8zM30 4v4h-4V4h4m2-2h-8v8h8V2zM30 16v4h-4v-4h4m2-2h-8v8h8v-8zM30 28v4h-4v-4h4m2-2h-8v8h8v-8z"/>
+                            </svg>
+                            <h3 class="text-xl font-semibold mb-4">VSCode Marketplace</h3>
+                            <p class="text-carbon-text-secondary mb-6">
+                                Install directly from the VSCode Extensions Marketplace (coming soon).
+                            </p>
+                            <div class="space-y-2 text-sm text-carbon-text-secondary mb-6">
+                                <p class="flex items-start gap-2">
+                                    <span class="text-carbon-link mt-1">1.</span>
+                                    <span>Open VSCode</span>
+                                </p>
+                                <p class="flex items-start gap-2">
+                                    <span class="text-carbon-link mt-1">2.</span>
+                                    <span>Go to Extensions (<kbd class="px-2 py-1 bg-carbon-layer border border-carbon-border-subtle rounded font-mono text-xs">Ctrl+Shift+X</kbd>)</span>
+                                </p>
+                                <p class="flex items-start gap-2">
+                                    <span class="text-carbon-link mt-1">3.</span>
+                                    <span>Search for "Maximo Developer Configuration Tools"</span>
+                                </p>
+                                <p class="flex items-start gap-2">
+                                    <span class="text-carbon-link mt-1">4.</span>
+                                    <span>Click Install</span>
+                                </p>
+                            </div>
+                            <span class="inline-block px-3 py-1 bg-carbon-yellow-30/20 text-carbon-text-primary text-sm font-semibold rounded-full border border-carbon-yellow-30">Coming Soon</span>
+                        </div>
+
+                        <!-- Manual VSIX -->
+                        <div class="bg-carbon-field rounded p-8 border border-carbon-border-subtle">
+                            <svg class="w-16 h-16 mb-4 text-carbon-blue-60" viewBox="0 0 32 32" fill="currentColor">
+                              <path d="M28 10v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2h20a2 2 0 0 1 2 2zm-2 0H6v14h20V10z"/>
+                              <path d="M12 14h8v2h-8z"/>
+                            </svg>
+                            <h3 class="text-xl font-semibold mb-4">Manual VSIX Install</h3>
+                            <p class="text-carbon-text-secondary mb-6">
+                                Download and install the .vsix file manually.
+                            </p>
+                            <div class="space-y-2 text-sm text-carbon-text-secondary mb-6">
+                                <p class="flex items-start gap-2">
+                                    <span class="text-carbon-link mt-1">1.</span>
+                                    <span>Download .vsix from <a href="https://github.com/ibm-mas/maf-local-dev-mode/releases" class="text-carbon-link hover:text-carbon-link-hover transition-colors">GitHub Releases</a></span>
+                                </p>
+                                <p class="flex items-start gap-2">
+                                    <span class="text-carbon-link mt-1">2.</span>
+                                    <span>Open VSCode</span>
+                                </p>
+                                <p class="flex items-start gap-2">
+                                    <span class="text-carbon-link mt-1">3.</span>
+                                    <span>Extensions → "..." menu → "Install from VSIX..."</span>
+                                </p>
+                                <p class="flex items-start gap-2">
+                                    <span class="text-carbon-link mt-1">4.</span>
+                                    <span>Select the downloaded .vsix file</span>
+                                </p>
+                            </div>
+                            <a href="manual.html" class="inline-flex items-center justify-center px-4 py-2 border-2 border-carbon-blue-60 text-carbon-blue-60 hover:bg-carbon-layer font-semibold rounded transition-all duration-300 text-sm">
+                                Detailed Instructions
+                            </a>
+                        </div>
+
+                        <!-- Command Line -->
+                        <div class="bg-carbon-field rounded p-8 border border-carbon-border-subtle">
+                            <svg class="w-16 h-16 mb-4 text-carbon-blue-60" viewBox="0 0 32 32" fill="currentColor">
+                              <path d="M26 6H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm0 18H6V8h20z"/>
+                              <path d="M8 10h2v2H8zm4 0h2v2h-2zm4 0h2v2h-2zm4 0h2v2h-2zm4 0h2v2h-2zM8 14h2v2H8zm4 0h2v2h-2zm4 0h2v2h-2zm4 0h2v2h-2zm4 0h2v2h-2zM8 18h16v2H8z"/>
+                            </svg>
+                            <h3 class="text-xl font-semibold mb-4">Command Line Install</h3>
+                            <p class="text-carbon-text-secondary mb-6">
+                                Install using the VSCode CLI directly.
+                            </p>
+                            <div class="bg-carbon-layer rounded border border-carbon-border-subtle overflow-hidden mb-4">
+                                <div class="flex items-center justify-between px-4 py-3 bg-carbon-layer-hover border-b border-carbon-border-subtle">
+                                    <span class="text-xs font-mono text-carbon-text-secondary">CLI Install</span>
+                                    <button class="copy-button px-3 py-1 text-xs bg-carbon-layer hover:bg-carbon-layer-hover text-carbon-text-primary rounded transition-colors" aria-label="Copy CLI command">
+                                        <span class="copy-icon">📋</span>
+                                        <span class="copy-text">Copy</span>
+                                    </button>
+                                </div>
+                                <div class="code-block p-4 bg-carbon-layer">
+                                    <pre class="overflow-x-auto"><code class="font-mono text-xs text-carbon-green-50">code --install-extension maximo-developer-configuration-tools.vsix</code></pre>
+                                </div>
+                            </div>
+                            <p class="text-xs text-carbon-text-secondary">
+                                Replace the filename with your downloaded .vsix file path.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Troubleshooting -->
+        <section class="py-20">
+            <div class="container mx-auto px-6">
+                <div class="max-w-4xl mx-auto">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-12">Troubleshooting</h2>
+                    
+                    <div class="space-y-4">
+                        <details class="troubleshooting-item bg-carbon-field rounded border border-carbon-border-subtle overflow-hidden">
+                            <summary class="flex items-center gap-4 p-6 hover:bg-carbon-layer transition-colors cursor-pointer">
+                                <svg class="w-6 h-6 text-carbon-blue-60" viewBox="0 0 32 32" fill="currentColor">
+                                  <path d="M16 2a14 14 0 1 0 14 14A14 14 0 0 0 16 2zm0 26a12 12 0 1 1 12-12 12 12 0 0 1-12 12z"/>
+                                  <circle cx="16" cy="23.5" r="1.5"/>
+                                  <path d="M17 8h-1.5a4.49 4.49 0 0 0-4.5 4.5v.5h2v-.5a2.5 2.5 0 0 1 2.5-2.5H17a2.5 2.5 0 0 1 0 5h-2v4.5h2V17a4.5 4.5 0 0 0 0-9z"/>
+                                </svg>
+                                <span class="flex-1 font-semibold">Installation script fails with "code command not found"</span>
+                                <span class="text-carbon-text-placeholder">▼</span>
+                            </summary>
+                            <div class="px-6 pb-6 text-carbon-text-secondary space-y-4">
+                                <div class="bg-carbon-green-50/10 border border-carbon-green-50/30 rounded p-4 mb-4">
+                                    <div class="flex gap-3 items-start">
+                                        <svg class="w-6 h-6 text-carbon-blue-60" viewBox="0 0 32 32" fill="currentColor">
+                                          <path d="M30 19v-4a2 2 0 0 0-2-2h-2.1a5 5 0 0 0-.73-1.75l1.49-1.49a2 2 0 0 0 0-2.83l-2.83-2.83a2 2 0 0 0-2.83 0l-1.49 1.49A5 5 0 0 0 17 4.86V3a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v1.86a5 5 0 0 0-1.75.73L5.76 4.1a2 2 0 0 0-2.83 0L.1 6.93a2 2 0 0 0 0 2.83l1.49 1.49A5 5 0 0 0 .86 13H2a2 2 0 0 0 2 2v4a2 2 0 0 0-2 2h1.14a5 5 0 0 0 .73 1.75l-1.49 1.49a2 2 0 0 0 0 2.83l2.83 2.83a2 2 0 0 0 2.83 0l1.49-1.49a5 5 0 0 0 1.75.73V29a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-1.86a5 5 0 0 0 1.75-.73l1.49 1.49a2 2 0 0 0 2.83 0l2.83-2.83a2 2 0 0 0 0-2.83l-1.49-1.49a5 5 0 0 0 .73-1.75H28a2 2 0 0 0 2-2zm-14 4a7 7 0 1 1 7-7 7 7 0 0 1-7 7z"/>
+                                          <circle cx="16" cy="16" r="3"/>
+                                        </svg>
+                                        <div>
+                                            <strong class="text-carbon-text-primary block mb-2">Easiest Solution: Use Your Coding Assistant!</strong>
+                                            <p class="text-carbon-text-secondary mb-3">
+                                                Simply paste the installation command into your coding assistant (VSCode Copilot, GitHub Copilot Chat, Bob IDE, or similar).
+                                                The assistant has access to the editor's internal commands and can install the extension without needing the <code class="px-2 py-1 bg-carbon-layer rounded text-carbon-green-50 font-mono text-xs">code</code> command in your PATH.
+                                            </p>
+                                            <p class="text-sm text-carbon-text-placeholder">
+                                                See the <a href="#main-content" class="text-carbon-link hover:text-carbon-link-hover transition-colors" onclick="document.querySelector('.py-20.bg-gradient-to-br.from-carbon-green-50\\/10').scrollIntoView({behavior: 'smooth'})">Coding Assistant section above</a> for details.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <p class="font-semibold text-carbon-text-primary">Alternative: Manually install the <code class="px-2 py-1 bg-carbon-layer rounded text-carbon-green-50 font-mono text-xs">code</code> command</p>
+                                <p>If you prefer to fix the PATH issue manually:</p>
+                                <ol class="space-y-2 ml-4">
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-carbon-link">1.</span>
+                                        <span>Open VSCode</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-carbon-link">2.</span>
+                                        <span>Press <kbd class="px-2 py-1 bg-carbon-layer border border-carbon-border-subtle rounded text-sm font-mono">Ctrl+Shift+P</kbd> (or <kbd class="px-2 py-1 bg-carbon-layer border border-carbon-border-subtle rounded text-sm font-mono">Cmd+Shift+P</kbd> on Mac)</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-carbon-link">3.</span>
+                                        <span>Type "Shell Command: Install 'code' command in PATH"</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-carbon-link">4.</span>
+                                        <span>Select and run the command</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-carbon-link">5.</span>
+                                        <span>Restart your terminal and try again</span>
+                                    </li>
+                                </ol>
+                            </div>
+                        </details>
+
+                        <details class="troubleshooting-item bg-carbon-field rounded border border-carbon-border-subtle overflow-hidden">
+                            <summary class="flex items-center gap-4 p-6 hover:bg-carbon-layer transition-colors cursor-pointer">
+                                <svg class="w-6 h-6 text-carbon-blue-60" viewBox="0 0 32 32" fill="currentColor">
+                                  <path d="M16 2a14 14 0 1 0 14 14A14 14 0 0 0 16 2zm0 26a12 12 0 1 1 12-12 12 12 0 0 1-12 12z"/>
+                                  <circle cx="16" cy="23.5" r="1.5"/>
+                                  <path d="M17 8h-1.5a4.49 4.49 0 0 0-4.5 4.5v.5h2v-.5a2.5 2.5 0 0 1 2.5-2.5H17a2.5 2.5 0 0 1 0 5h-2v4.5h2V17a4.5 4.5 0 0 0 0-9z"/>
+                                </svg>
+                                <span class="flex-1 font-semibold">Node.js version is too old</span>
+                                <span class="text-carbon-text-placeholder">▼</span>
+                            </summary>
+                            <div class="px-6 pb-6 text-carbon-text-secondary space-y-4">
+                                <p>The extension requires Node.js 20.0.0 or higher. Update Node.js:</p>
+                                <ul class="space-y-2 ml-4">
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-carbon-green-50">•</span>
+                                        <span><strong>Using nvm:</strong> <code class="px-2 py-1 bg-carbon-layer rounded text-carbon-green-50 font-mono text-sm">nvm install 20 && nvm use 20</code></span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-carbon-green-50">•</span>
+                                        <span><strong>Direct download:</strong> Visit <a href="https://nodejs.org/" class="text-carbon-link hover:text-carbon-link-hover transition-colors" target="_blank" rel="noopener noreferrer">nodejs.org</a></span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-carbon-green-50">•</span>
+                                        <span><strong>Package manager:</strong> Use your system's package manager to update</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </details>
+
+                        <details class="troubleshooting-item bg-carbon-field rounded border border-carbon-border-subtle overflow-hidden">
+                            <summary class="flex items-center gap-4 p-6 hover:bg-carbon-layer transition-colors cursor-pointer">
+                                <svg class="w-6 h-6 text-carbon-blue-60" viewBox="0 0 32 32" fill="currentColor">
+                                  <path d="M16 2a14 14 0 1 0 14 14A14 14 0 0 0 16 2zm0 26a12 12 0 1 1 12-12 12 12 0 0 1-12 12z"/>
+                                  <circle cx="16" cy="23.5" r="1.5"/>
+                                  <path d="M17 8h-1.5a4.49 4.49 0 0 0-4.5 4.5v.5h2v-.5a2.5 2.5 0 0 1 2.5-2.5H17a2.5 2.5 0 0 1 0 5h-2v4.5h2V17a4.5 4.5 0 0 0 0-9z"/>
+                                </svg>
+                                <span class="flex-1 font-semibold">Extension installed but not showing in VSCode</span>
+                                <span class="text-carbon-text-placeholder">▼</span>
+                            </summary>
+                            <div class="px-6 pb-6 text-carbon-text-secondary space-y-4">
+                                <p>Try these steps:</p>
+                                <ol class="space-y-2 ml-4">
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-carbon-link">1.</span>
+                                        <span>Completely quit and restart VSCode (not just reload window)</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-carbon-link">2.</span>
+                                        <span>Check if the extension is enabled: Extensions panel → Installed → Enable</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-carbon-link">3.</span>
+                                        <span>Check the Output panel (View → Output) for any error messages</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-carbon-link">4.</span>
+                                        <span>Try reinstalling: Uninstall the extension and run the installer again</span>
+                                    </li>
+                                </ol>
+                            </div>
+                        </details>
+
+                        <details class="troubleshooting-item bg-carbon-field rounded border border-carbon-border-subtle overflow-hidden">
+                            <summary class="flex items-center gap-4 p-6 hover:bg-carbon-layer transition-colors cursor-pointer">
+                                <svg class="w-6 h-6 text-carbon-blue-60" viewBox="0 0 32 32" fill="currentColor">
+                                  <path d="M16 2a14 14 0 1 0 14 14A14 14 0 0 0 16 2zm0 26a12 12 0 1 1 12-12 12 12 0 0 1-12 12z"/>
+                                  <circle cx="16" cy="23.5" r="1.5"/>
+                                  <path d="M17 8h-1.5a4.49 4.49 0 0 0-4.5 4.5v.5h2v-.5a2.5 2.5 0 0 1 2.5-2.5H17a2.5 2.5 0 0 1 0 5h-2v4.5h2V17a4.5 4.5 0 0 0 0-9z"/>
+                                </svg>
+                                <span class="flex-1 font-semibold">Cannot download from GitHub releases</span>
+                                <span class="text-carbon-text-placeholder">▼</span>
+                            </summary>
+                            <div class="px-6 pb-6 text-carbon-text-secondary space-y-4">
+                                <p>If you're behind a corporate firewall or proxy:</p>
+                                <ol class="space-y-2 ml-4">
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-carbon-link">1.</span>
+                                        <span>Download the .vsix file manually from <a href="https://github.com/ibm-mas/maf-local-dev-mode/releases" class="text-carbon-link hover:text-carbon-link-hover transition-colors" target="_blank" rel="noopener noreferrer">GitHub Releases</a></span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-carbon-link">2.</span>
+                                        <span>Follow the <a href="manual.html" class="text-carbon-link hover:text-carbon-link-hover transition-colors">Manual Installation</a> instructions</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-carbon-link">3.</span>
+                                        <span>Or configure your proxy settings and try again</span>
+                                    </li>
+                                </ol>
+                            </div>
+                        </details>
+
+                        <details class="troubleshooting-item bg-carbon-field rounded border border-carbon-border-subtle overflow-hidden">
+                            <summary class="flex items-center gap-4 p-6 hover:bg-carbon-layer transition-colors cursor-pointer">
+                                <svg class="w-6 h-6 text-carbon-blue-60" viewBox="0 0 32 32" fill="currentColor">
+                                  <path d="M16 2a14 14 0 1 0 14 14A14 14 0 0 0 16 2zm0 26a12 12 0 1 1 12-12 12 12 0 0 1-12 12z"/>
+                                  <circle cx="16" cy="23.5" r="1.5"/>
+                                  <path d="M17 8h-1.5a4.49 4.49 0 0 0-4.5 4.5v.5h2v-.5a2.5 2.5 0 0 1 2.5-2.5H17a2.5 2.5 0 0 1 0 5h-2v4.5h2V17a4.5 4.5 0 0 0 0-9z"/>
+                                </svg>
+                                <span class="flex-1 font-semibold">Permission denied errors during installation</span>
+                                <span class="text-carbon-text-placeholder">▼</span>
+                            </summary>
+                            <div class="px-6 pb-6 text-carbon-text-secondary space-y-4">
+                                <p>This usually happens on Linux/Mac. Try:</p>
+                                <ul class="space-y-2 ml-4">
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-carbon-green-50">•</span>
+                                        <span>Make sure you have write permissions to VSCode extensions directory</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-carbon-green-50">•</span>
+                                        <span>Don't use <code class="px-2 py-1 bg-carbon-layer rounded text-carbon-green-50 font-mono text-sm">sudo</code> with the installer (it should run as your user)</span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-carbon-green-50">•</span>
+                                        <span>Check file permissions: <code class="px-2 py-1 bg-carbon-layer rounded text-carbon-green-50 font-mono text-sm">ls -la ~/.vscode/extensions/</code></span>
+                                    </li>
+                                    <li class="flex items-start gap-2">
+                                        <span class="text-carbon-green-50">•</span>
+                                        <span>If needed, fix permissions: <code class="px-2 py-1 bg-carbon-layer rounded text-carbon-green-50 font-mono text-sm">chmod -R u+w ~/.vscode/extensions/</code></span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </details>
+                    </div>
+
+                    <div class="bg-carbon-yellow-30/10 border border-carbon-yellow-30 rounded p-6 mt-8">
+                        <div class="flex gap-4">
+                            <svg class="w-6 h-6 text-carbon-blue-60" viewBox="0 0 32 32" fill="currentColor">
+                              <path d="M17 2v6.59L22.71 14 17 19.41V26l11-11-11-13zm-2 0L4 13l11 13v-6.59L9.29 14 15 8.59V2z"/>
+                            </svg>
+                            <div>
+                                <strong class="text-carbon-text-primary block mb-2">Still having issues?</strong>
+                                <p class="text-carbon-text-secondary">
+                                    Check our <a href="https://github.com/ibm-mas/maf-local-dev-mode/issues" class="text-carbon-link hover:text-carbon-link-hover transition-colors">GitHub Issues</a>
+                                    or create a new issue with details about your problem. Include your OS, VSCode version, 
+                                    and any error messages you're seeing.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-carbon-layer border-t border-carbon-border-subtle py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">IBM Maximo Application Framework Local Configuration</h3>
+                    <p class="text-carbon-text-secondary text-sm">
+                        Streamline your Maximo application development with local configuration management and live preview.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4 text-carbon-text-primary">Documentation</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="install.html" class="text-carbon-text-secondary hover:text-carbon-link transition-colors">Installation</a></li>
+                        <li><a href="features.html" class="text-carbon-text-secondary hover:text-carbon-link transition-colors">Features</a></li>
+                        <li><a href="manual.html" class="text-carbon-text-secondary hover:text-carbon-link transition-colors">Manual Install</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4 text-carbon-text-primary">Resources</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="https://github.com/ibm-mas/maf-local-dev-mode" class="text-carbon-text-secondary hover:text-carbon-link transition-colors" target="_blank" rel="noopener noreferrer">GitHub Repository</a></li>
+                        <li><a href="https://github.com/ibm-mas/maf-local-dev-mode/issues" class="text-carbon-text-secondary hover:text-carbon-link transition-colors" target="_blank" rel="noopener noreferrer">Report Issues</a></li>
+                        <li><a href="https://github.com/ibm-mas/maf-local-dev-mode/releases" class="text-carbon-text-secondary hover:text-carbon-link transition-colors" target="_blank" rel="noopener noreferrer">Releases</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4 text-carbon-text-primary">Community</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="https://github.com/ibm-mas/maf-local-dev-mode/discussions" class="text-carbon-text-secondary hover:text-carbon-link transition-colors" target="_blank" rel="noopener noreferrer">Discussions</a></li>
+                        <li><a href="https://github.com/ibm-mas/maf-local-dev-mode/blob/main/CONTRIBUTING.md" class="text-carbon-text-secondary hover:text-carbon-link transition-colors" target="_blank" rel="noopener noreferrer">Contributing</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-carbon-border-subtle pt-8">
+                <p class="text-center text-carbon-text-placeholder text-sm">
+                    © 2026 IBM.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
