@@ -125,9 +125,13 @@ mirror.
 - The two deprecated `@types/*` devDependencies are cosmetic and do not affect the shipped extension.
 - I could not determine whether IBM's internal registry hosts the `@maximo` scope or `maxdev-cli`. That is inferred from the 404s and from the project documentation, not verified.
 
-## 7. Related artifact
+## 7. Workspace `.vsix` housekeeping
 
-`maximo-developer-configuration-tools-0.0.1-beta.6-repackaged.vsix` (SHA-256
-`ca998120bfbe688009daf34afb6f1f2222190bde433587385517b537a9d73e86`) differs from the release only in
-`extension/package.json`, where the two deprecated `@types/*` devDependencies were removed. It is an
-unsigned repackage with no runtime difference. Prefer the unmodified release.
+An earlier repackaged copy (`...-repackaged.vsix`, SHA-256
+`ca998120bfbe688009daf34afb6f1f2222190bde433587385517b537a9d73e86`) differed from the release only in
+`extension/package.json`: the two deprecated `@types/tar` and `@types/xml-js` devDependencies were removed.
+It had no runtime effect, was unsigned, and has been **removed**. The placeholder
+`maf-local-dev-mode-1.0.0.vsix` (a hand-written 5-command stub, not derived from the real extension) has
+also been removed.
+
+The only `.vsix` kept in the workspace is the unmodified official release in the repository root.
