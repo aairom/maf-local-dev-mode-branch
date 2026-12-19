@@ -195,13 +195,13 @@ curl -fsSL https://ibm-mas.github.io/maf-local-dev-mode/scripts/install.sh | bas
 
 #### Manual Installation Flow
 ```bash
-# 1. Download VSIX directly from GitHub Releases
-curl -L -O https://github.com/ibm-mas/maf-local-dev-mode/releases/latest/download/maf-local-dev-mode.vsix
+# 1. Download VSIX directly from GitHub Releases (asset names are versioned)
+curl -L -O https://github.com/ibm-mas/maf-local-dev-mode/releases/download/v0.0.1-beta.6/maximo-developer-configuration-tools-0.0.1-beta.6.vsix
 
 # 2. Install into target IDE
-bob --install-extension maf-local-dev-mode.vsix
+bobide --install-extension maximo-developer-configuration-tools-0.0.1-beta.6.vsix
 # or
-code --install-extension maf-local-dev-mode.vsix
+code --install-extension maximo-developer-configuration-tools-0.0.1-beta.6.vsix
 ```
 
 ---

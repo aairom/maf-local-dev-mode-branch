@@ -43,11 +43,11 @@ Follow this execution workflow step-by-step:
 
 ### Step 3: Manifest Validation & Metadata Verification
 1. Inspect `package.json` and verify the metadata matches the official distribution specification:
-   - `name`: `maf-local-dev-mode`
+   - `name`: `maximo-developer-configuration-tools` (as in the official release; do not invent a different name)
    - `displayName`: `Maximo Developer Configuration Tools`
-   - `publisher`: `ibm-mas` (or designated enterprise publisher)
-   - `version`: Verify semver compliance (e.g., `1.0.0` or latest release tag)
-   - `engines.vscode`: Compatibility specified (e.g., `^1.80.0` or compatible with VSCode / IBM Bob IDE)
+   - `publisher`: `maximo-dev-tools` (as in the official release)
+   - `version`: Verify semver compliance and match the release tag (e.g., `0.0.1-beta.6`)
+   - `engines.vscode`: Compatibility specified (the official release uses `^1.74.0`, plus `node >=20.0.0`)
    - `main`: Points to compiled entry point (e.g., `./dist/extension.js` or `./out/extension.js`)
    - `activationEvents`: Configured correctly (e.g., `["onStartupFinished"]` or required command triggers)
    - `repository.url`: `https://github.com/ibm-mas/maf-local-dev-mode`
@@ -72,7 +72,7 @@ Follow this execution workflow step-by-step:
 1. Execute the packaging command:
    ```bash
    # Package production VSIX
-   npx @vscode/vsce package --no-git-tag-version --out maf-local-dev-mode.vsix
+   npx @vscode/vsce package --no-git-tag-version
    ```
    *Note: If warnings regarding missing license, repository fields, or icon size occur, resolve them in `package.json` or pass appropriate flags if running in automated CI.*
 
@@ -80,26 +80,26 @@ Follow this execution workflow step-by-step:
 
 ### Step 6: Artifact Validation & Output Reporting
 1. Validate that the `.vsix` file was generated and is not corrupted:
-   - Check file existence: `ls -lh maf-local-dev-mode.vsix`
+   - Check file existence: `ls -lh maximo-developer-configuration-tools-*.vsix`
    - Inspect internal archive structure:
      ```bash
      npx @vscode/vsce ls
      ```
 2. Generate a structured Build & Packaging Summary containing:
    - **Build Status**: `SUCCESS` or `FAILED`
-   - **Extension Name & ID**: `${publisher}.${name}` (e.g., `ibm-mas.maf-local-dev-mode`)
+   - **Extension Name & ID**: `${publisher}.${name}` (e.g., `maximo-dev-tools.maximo-developer-configuration-tools`)
    - **Version Packaged**: Value from `package.json`
-   - **VSIX File Name**: `maf-local-dev-mode.vsix` (or versioned equivalent)
+   - **VSIX File Name**: `maximo-developer-configuration-tools-<version>.vsix`
    - **Absolute File Path**: Full path on filesystem
    - **File Size**: Size in KB / MB
    - **Compilation & Packaging Warnings/Notes**: Any non-fatal notices or dependencies bundled
    - **Local Installation Test Commands**:
      ```bash
      # Install in IBM Bob IDE
-     bob --install-extension maf-local-dev-mode.vsix
+     bobide --install-extension maximo-developer-configuration-tools-<version>.vsix
      
      # Install in VSCode
-     code --install-extension maf-local-dev-mode.vsix
+     code --install-extension maximo-developer-configuration-tools-<version>.vsix
      ```
 
 Execute all steps with strict technical precision and output the full audit log and validation metrics.

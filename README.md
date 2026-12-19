@@ -42,10 +42,10 @@ curl -fsSL https://ibm-mas.github.io/maf-local-dev-mode/scripts/install.sh | bas
 2. Install via command line:
    ```bash
    # IBM Bob IDE
-   bob --install-extension maf-local-dev-mode.vsix
+   bobide --install-extension maximo-developer-configuration-tools-0.0.1-beta.6.vsix
 
    # Visual Studio Code
-   code --install-extension maf-local-dev-mode.vsix
+   code --install-extension maximo-developer-configuration-tools-0.0.1-beta.6.vsix
    ```
    *Or in your editor: Open Extensions view (`Ctrl+Shift+X` / `Cmd+Shift+X`) -> Click `...` (Views and More Actions) -> Select **Install from VSIX...***
 

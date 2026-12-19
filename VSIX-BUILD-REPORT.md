@@ -1,7 +1,8 @@
 # Build & Packaging Report: IBM Maximo Dev Mode VS Code Extension (.vsix)
 
-**Execution Timestamp:** 2026-12-18T16:22:00Z  
-**Target Artifact:** `maf-local-dev-mode.vsix`  
+**Execution Timestamp:** 2026-12-18T16:22:00Z
+**Last corrected:** 2026-12-19. See [`docs/DEPENDENCY-AUDIT.md`](docs/DEPENDENCY-AUDIT.md) for the verified artifact audit.
+**Target Artifact:** `maximo-developer-configuration-tools-0.0.1-beta.6.vsix` (official release, SHA-256 `cdd27ba9f2cac7e5c6cc0e7f3dec528014e7e02eec4ad76fb462716e62155f52`)
 **Target Extension:** Maximo Developer Configuration Tools  
 **Workspace:** `/Users/alainairom/Devs/maf-local-dev-mode-branch`  
 
@@ -91,29 +92,24 @@ npm run build
 Execute `@vscode/vsce` to package the extension:
 
 ```bash
-# Production package generation
-npx @vscode/vsce package --no-git-tag-version --out maf-local-dev-mode.vsix
+# Production package generation (run in the upstream extension source repository)
+npx @vscode/vsce package --no-git-tag-version
 ```
 
-### Target Manifest (`package.json`) Contract:
+### Verified Manifest (`package.json`) of the released `0.0.1-beta.6` package:
 ```json
 {
-  "name": "maf-local-dev-mode",
-  "displayName": "Maximo Developer Configuration Tools",
-  "description": "Local development and configuration tools for IBM Maximo Application Framework",
-  "version": "1.0.0",
-  "publisher": "ibm-mas",
+  "name": "maximo-developer-configuration-tools",
+  "version": "0.0.1-beta.6",
+  "publisher": "maximo-dev-tools",
   "engines": {
-    "vscode": "^1.80.0"
+    "vscode": "^1.74.0",
+    "node": ">=20.0.0"
   },
-  "main": "./dist/extension.js",
+  "main": "./out/extension.js",
   "activationEvents": [
     "onStartupFinished"
-  ],
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/ibm-mas/maf-local-dev-mode.git"
-  }
+  ]
 }
 ```
 
@@ -136,10 +132,10 @@ curl -fsSL https://ibm-mas.github.io/maf-local-dev-mode/scripts/install.sh | bas
 ### Option 2: Direct VSIX Installation
 ```bash
 # Install to IBM Bob IDE
-bob --install-extension maf-local-dev-mode.vsix
+bobide --install-extension maximo-developer-configuration-tools-0.0.1-beta.6.vsix
 
 # Install to Visual Studio Code
-code --install-extension maf-local-dev-mode.vsix
+code --install-extension maximo-developer-configuration-tools-0.0.1-beta.6.vsix
 ```
 
 ---

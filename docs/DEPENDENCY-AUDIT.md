@@ -125,13 +125,30 @@ mirror.
 - The two deprecated `@types/*` devDependencies are cosmetic and do not affect the shipped extension.
 - I could not determine whether IBM's internal registry hosts the `@maximo` scope or `maxdev-cli`. That is inferred from the 404s and from the project documentation, not verified.
 
-## 7. Workspace `.vsix` housekeeping
+## 7. Workspace `.vsix` housekeeping (state as of 2026-12-19)
 
-An earlier repackaged copy (`...-repackaged.vsix`, SHA-256
-`ca998120bfbe688009daf34afb6f1f2222190bde433587385517b537a9d73e86`) differed from the release only in
-`extension/package.json`: the two deprecated `@types/tar` and `@types/xml-js` devDependencies were removed.
-It had no runtime effect, was unsigned, and has been **removed**. The placeholder
-`maf-local-dev-mode-1.0.0.vsix` (a hand-written 5-command stub, not derived from the real extension) has
-also been removed.
+| File | Disposition | Reason |
+|---|---|---|
+| `maximo-developer-configuration-tools-0.0.1-beta.6.vsix` (repository root) | **Kept: canonical** | Unmodified official release; SHA-256 `cdd27ba9f2cac7e5c6cc0e7f3dec528014e7e02eec4ad76fb462716e62155f52` matches the GitHub-published digest. |
+| `maximo-developer-configuration-tools-0.0.1-beta.6-repackaged.vsix` | **Removed** | Derived copy (SHA-256 `ca998120bfbe688009daf34afb6f1f2222190bde433587385517b537a9d73e86`). It differed from the release only in `extension/package.json`, where the deprecated `@types/tar` and `@types/xml-js` devDependencies were removed. No runtime effect, unsigned, and could be mistaken for an official build. |
+| `_obsolete-stub/maf-local-dev-mode-1.0.0.vsix` | **Removed** | Hand-written placeholder (5 stub commands, 7 files), not derived from the real extension. Different name, version and publisher from the real extension. |
 
-The only `.vsix` kept in the workspace is the unmodified official release in the repository root.
+Exactly one `.vsix` remains in the workspace.
+
+### Documentation corrected to match
+
+The earlier docs referred to the stub's identity (`maf-local-dev-mode.vsix`, version `1.0.0`, publisher `ibm-mas`) and to
+`bob --install-extension`. These were updated to the real release name and to `bobide --install-extension`
+(the CLI name used by `docs/scripts/install.sh`):
+
+- `README.md` and `docs/USER-GUIDE.md`: manual install commands.
+- `VSIX-BUILD-REPORT.md`: target artifact, verified manifest, install commands.
+- `BUILD-VSIX-AGENT-PROMPT.md`: expected `name`, `publisher`, `version`, `engines`, output filename and install commands.
+  That template had told builders to expect `maf-local-dev-mode` / `ibm-mas`, which is how the stub came about.
+
+### Not changed
+
+- `_obsolete-stub/` still holds the stub's build scripts and source (`build-vsix.js`, `package_vsix.py`, `extension-src/`).
+  They contain no `.vsix` and were left in place because the task covered `.vsix` files only.
+- The removed `.vsix` files still exist in the git history, which was not rewritten.
+- `docs/` is published as the GitHub Pages site, so this file will be served publicly if the branch is pushed.
